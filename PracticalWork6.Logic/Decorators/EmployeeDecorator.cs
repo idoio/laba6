@@ -13,13 +13,14 @@ public abstract class EmployeeDecorator : Employee
     /// </summary>
     protected Employee WrappedEmployee { get; }
 
+    /// <summary>
+    /// Конструктор базового декоратора.
+    /// </summary>
+    /// <param name="employee">Сотрудник, которого нужно обернуть</param>
     protected EmployeeDecorator(Employee employee)
         : base(employee.Name, employee.BaseSalary)
     {
         WrappedEmployee = employee;
-
-        // Перенимаем текущий банковский сервис, чтобы расчёт зарплаты
-        // продолжал работать и после "оборачивания".
         BankService = employee.BankService;
     }
 
