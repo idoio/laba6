@@ -1,0 +1,31 @@
+using PracticalWork6.Logic.Employees;
+
+namespace PracticalWork6.Logic.Decorators;
+
+/// <summary>
+/// Базовый ДЕКОРАТОР. Наследует Employee и оборачивает другой Employee.
+/// Сам по себе ничего не добавляет — этим занимаются конкретные декораторы.
+/// </summary>
+public abstract class EmployeeDecorator : Employee
+{
+    /// <summary>
+    /// Оборачиваемый сотрудник (композиция).
+    /// </summary>
+    protected Employee WrappedEmployee { get; }
+
+    protected EmployeeDecorator(Employee employee)
+        : base(employee.Name, employee.BaseSalary)
+    {
+        WrappedEmployee = employee;
+
+        // Перенимаем текущий банковский сервис, чтобы расчёт зарплаты
+        // продолжал работать и после "оборачивания".
+        BankService = employee.BankService;
+    }
+
+    /// <summary>
+    /// По умолчанию просто делегируем вызов внутрь.
+    /// Конкретные декораторы переопределят и дополнят.
+    /// </summary>
+    public override string GetInfo() => WrappedEmployee.GetInfo();
+}

@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.37710.0 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PracticalWork6.Logic", "PracticalWork6.Logic\PracticalWork6.Logic.csproj", "{541B7B8D-1429-48D0-9693-0B499D8350F1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PracticalWork6.WinForms", "PracticalWork6.WinForms\PracticalWork6.WinForms.csproj", "{AB6E8F24-7A6D-438F-B557-ABCEDDDF16A3}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{541B7B8D-1429-48D0-9693-0B499D8350F1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{541B7B8D-1429-48D0-9693-0B499D8350F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{541B7B8D-1429-48D0-9693-0B499D8350F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{541B7B8D-1429-48D0-9693-0B499D8350F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AB6E8F24-7A6D-438F-B557-ABCEDDDF16A3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AB6E8F24-7A6D-438F-B557-ABCEDDDF16A3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AB6E8F24-7A6D-438F-B557-ABCEDDDF16A3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AB6E8F24-7A6D-438F-B557-ABCEDDDF16A3}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F862D04C-F072-4B9B-855B-E012D2C4CFA2}
+	EndGlobalSection
+EndGlobal
