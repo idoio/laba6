@@ -57,6 +57,8 @@
             this.btnAddDegree = new System.Windows.Forms.Button();
             this.grpResult = new System.Windows.Forms.GroupBox();
             this.txtResult = new System.Windows.Forms.TextBox();
+            this.grpEmployees = new System.Windows.Forms.GroupBox();
+            this.lstEmployees = new System.Windows.Forms.ListBox();
             this.grpCreate.SuspendLayout();
             this.grpBank.SuspendLayout();
             this.grpDecorators.SuspendLayout();
@@ -64,6 +66,7 @@
             this.grpDegree.SuspendLayout();
             this.grpResult.SuspendLayout();
             this.SuspendLayout();
+            this.grpEmployees.SuspendLayout();
             // 
             // grpCreate
             // 
@@ -331,6 +334,30 @@
             this.btnAddDegree.Text = "Добавить степень";
             this.btnAddDegree.UseVisualStyleBackColor = true;
             this.btnAddDegree.Click += new System.EventHandler(this.BtnAddDegree_Click);
+
+            // 
+            // grpEmployees
+            // 
+            this.grpEmployees.Controls.Add(this.lstEmployees);
+            this.grpEmployees.Location = new System.Drawing.Point(12, 492);
+            this.grpEmployees.Name = "grpEmployees";
+            this.grpEmployees.Size = new System.Drawing.Size(900, 760);
+            this.grpEmployees.TabIndex = 3;
+            this.grpEmployees.TabStop = false;
+            this.grpEmployees.Text = "4. Созданные сотрудники (выберите для работы)";
+            this.Controls.Add(this.grpEmployees);
+            this.grpEmployees.ResumeLayout(false);
+            // 
+            // lstEmployees
+            // 
+            this.lstEmployees.FormattingEnabled = true;
+            this.lstEmployees.ItemHeight = 15;
+            this.lstEmployees.Location = new System.Drawing.Point(15, 25);
+            this.lstEmployees.Name = "lstEmployees";
+            this.lstEmployees.Size = new System.Drawing.Size(840, 79);
+            this.lstEmployees.TabIndex = 0;
+            this.lstEmployees.SelectedIndexChanged += new System.EventHandler(this.LstEmployees_SelectedIndexChanged);
+
             // 
             // grpResult
             // 
@@ -379,6 +406,7 @@
             this.grpResult.ResumeLayout(false);
             this.grpResult.PerformLayout();
             this.ResumeLayout(false);
+
         }
 
         #endregion
@@ -412,5 +440,7 @@
         private System.Windows.Forms.Button btnAddDegree;
         private System.Windows.Forms.GroupBox grpResult;
         private System.Windows.Forms.TextBox txtResult;
+        private System.Windows.Forms.GroupBox grpEmployees;
+        private System.Windows.Forms.ListBox lstEmployees;
     }
 }

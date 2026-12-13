@@ -16,6 +16,16 @@ public partial class MainForm : Form
     private Employee? _currentEmployee;
 
     /// <summary>
+    /// Все созданные сотрудники (внешние обёртки). Источник истины для списка.
+    /// </summary>
+    private readonly List<Employee> _employees = new();
+
+    /// <summary>
+    /// Перестроение списка не должно дёргать обработчик выбора.
+    /// </summary>
+    private bool _suppressSelection;
+
+    /// <summary>
     /// Конструктор главной формы.
     /// </summary>
     public MainForm()
@@ -45,7 +55,7 @@ public partial class MainForm : Form
             return;
         }
 
-        _currentEmployee = cmbPosition.SelectedItem?.ToString() switch
+        Employee? created = cmbPosition.SelectedItem?.ToString() switch
         {
             "Инженер" => new Engineer(name, salary),
             "Менеджер" => new Manager(name, salary),
@@ -53,7 +63,7 @@ public partial class MainForm : Form
             _ => null
         };
 
-        if (_currentEmployee is null)
+        if (created is null)
         {
             MessageBox.Show("Выберите должность.", "Ошибка",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -61,8 +71,11 @@ public partial class MainForm : Form
         }
 
         // По умолчанию ставим Сбербанк
-        _currentEmployee.BankService = new Sberbank();
-        rbSberbank.Checked = true;
+        created.BankService = new Sberbank();
+
+        // ДОБАВЛЯЕМ в список, а не перезаписываем текущего:
+        _employees.Add(created);
+        RefreshList(_employees.Count - 1);
 
         UpdateResult();
     }
@@ -82,13 +95,14 @@ public partial class MainForm : Form
     }
 
     /// <summary>
-    /// Оборачиваем текущего сотрудника в декоратор английского.
+    /// Оборачиваем выбранного сотрудника в декоратор английского.
     /// </summary>
     private void BtnAddEnglish_Click(object? sender, EventArgs e)
     {
-        if (_currentEmployee is null)
+        int idx = lstEmployees.SelectedIndex;
+        if (idx < 0)
         {
-            MessageBox.Show("Сначала создайте сотрудника.", "Ошибка",
+            MessageBox.Show("Сначала создайте и выберите сотрудника.", "Ошибка",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
@@ -104,19 +118,20 @@ public partial class MainForm : Form
             ? "Без названия"
             : txtExamTitle.Text.Trim();
 
-        // Оборачиваем!
-        _currentEmployee = new IntermediateEnglishCertificate(_currentEmployee, title, year);
-        UpdateResult();
+        // Оборачиваем и кладём обёртку обратно в список на то же место:
+        _employees[idx] = new IntermediateEnglishCertificate(_employees[idx], title, year);
+        RefreshList(idx);
     }
 
     /// <summary>
-    /// Оборачиваем текущего сотрудника в декоратор учёной степени.
+    /// Оборачиваем выбранного сотрудника в декоратор учёной степени.
     /// </summary>
     private void BtnAddDegree_Click(object? sender, EventArgs e)
     {
-        if (_currentEmployee is null)
+        int idx = lstEmployees.SelectedIndex;
+        if (idx < 0)
         {
-            MessageBox.Show("Сначала создайте сотрудника.", "Ошибка",
+            MessageBox.Show("Сначала создайте и выберите сотрудника.", "Ошибка",
                 MessageBoxButtons.OK, MessageBoxIcon.Warning);
             return;
         }
@@ -137,9 +152,55 @@ public partial class MainForm : Form
             return;
         }
 
-        // Оборачиваем!
-        _currentEmployee = new AcademicDegree(_currentEmployee, dissertation, year, scienceArea);
+        _employees[idx] = new AcademicDegree(_employees[idx], dissertation, year, scienceArea);
+        RefreshList(idx);
+    }
+
+
+    /// <summary>
+    /// Выбор сотрудника из списка: делаем его текущим.
+    /// </summary>
+    private void LstEmployees_SelectedIndexChanged(object? sender, EventArgs e)
+    {
+        if (_suppressSelection) return;
+
+        int idx = lstEmployees.SelectedIndex;
+        _currentEmployee = idx >= 0 && idx < _employees.Count ? _employees[idx] : null;
+
+        SyncBankRadios();
         UpdateResult();
+    }
+
+    /// <summary>
+    /// Показываем в радио-кнопках банк выбранного сотрудника.
+    /// </summary>
+    private void SyncBankRadios()
+    {
+        if (_currentEmployee?.BankService is Gazprombank)
+        {
+            if (!rbGazprom.Checked) rbGazprom.Checked = true;
+        }
+        else
+        {
+            if (!rbSberbank.Checked) rbSberbank.Checked = true;
+        }
+    }
+
+    /// <summary>
+    /// Перестраивает список из _employees и восстанавливает выделение.
+    /// </summary>
+    private void RefreshList(int selectIndex)
+    {
+        _suppressSelection = true;
+        lstEmployees.BeginUpdate();
+        lstEmployees.Items.Clear();
+        foreach (var employee in _employees)
+            lstEmployees.Items.Add(employee);
+        lstEmployees.EndUpdate();
+        _suppressSelection = false;
+
+        if (selectIndex >= 0 && selectIndex < lstEmployees.Items.Count)
+            lstEmployees.SelectedIndex = selectIndex;
     }
 
 
