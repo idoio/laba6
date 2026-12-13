@@ -30,14 +30,16 @@ public partial class MainForm : Form
     /// </summary>
     public MainForm()
     {
-        InitializeComponent(); // ← ОБЯЗАТЕЛЬНО
-        cmbPosition.SelectedIndex = 0; // Устанавливаем должность по умолчанию
-        UpdateResult(); // Начальное сообщение
+        InitializeComponent();
+        cmbPosition.SelectedIndex = 0;
+        UpdateResult();
     }
 
     /// <summary>
     /// Создаём «чистого» сотрудника (без декораторов).
     /// </summary>
+    /// <param name="sender">Источник события (кнопка)</param>
+    /// <param name="e">Аргументы события</param>
     private void BtnCreate_Click(object? sender, EventArgs e)
     {
         var name = txtName.Text.Trim();
@@ -70,19 +72,17 @@ public partial class MainForm : Form
             return;
         }
 
-        // По умолчанию ставим Сбербанк
         created.BankService = new Sberbank();
-
-        // ДОБАВЛЯЕМ в список, а не перезаписываем текущего:
         _employees.Add(created);
         RefreshList(_employees.Count - 1);
-
         UpdateResult();
     }
 
     /// <summary>
     /// Смена стратегии "на лету".
     /// </summary>
+    /// <param name="sender">Источник события (радиокнопка)</param>
+    /// <param name="e">Аргументы события</param>
     private void Bank_CheckedChanged(object? sender, EventArgs e)
     {
         if (_currentEmployee is null) return;
@@ -97,6 +97,8 @@ public partial class MainForm : Form
     /// <summary>
     /// Оборачиваем выбранного сотрудника в декоратор английского.
     /// </summary>
+    /// <param name="sender">Источник события (кнопка)</param>
+    /// <param name="e">Аргументы события</param>
     private void BtnAddEnglish_Click(object? sender, EventArgs e)
     {
         int idx = lstEmployees.SelectedIndex;
@@ -118,7 +120,6 @@ public partial class MainForm : Form
             ? "Без названия"
             : txtExamTitle.Text.Trim();
 
-        // Оборачиваем и кладём обёртку обратно в список на то же место:
         _employees[idx] = new IntermediateEnglishCertificate(_employees[idx], title, year);
         RefreshList(idx);
     }
@@ -126,6 +127,8 @@ public partial class MainForm : Form
     /// <summary>
     /// Оборачиваем выбранного сотрудника в декоратор учёной степени.
     /// </summary>
+    /// <param name="sender">Источник события (кнопка)</param>
+    /// <param name="e">Аргументы события</param>
     private void BtnAddDegree_Click(object? sender, EventArgs e)
     {
         int idx = lstEmployees.SelectedIndex;
@@ -156,10 +159,11 @@ public partial class MainForm : Form
         RefreshList(idx);
     }
 
-
     /// <summary>
     /// Выбор сотрудника из списка: делаем его текущим.
     /// </summary>
+    /// <param name="sender">Источник события (список)</param>
+    /// <param name="e">Аргументы события</param>
     private void LstEmployees_SelectedIndexChanged(object? sender, EventArgs e)
     {
         if (_suppressSelection) return;
@@ -189,6 +193,7 @@ public partial class MainForm : Form
     /// <summary>
     /// Перестраивает список из _employees и восстанавливает выделение.
     /// </summary>
+    /// <param name="selectIndex">Индекс элемента для выделения</param>
     private void RefreshList(int selectIndex)
     {
         _suppressSelection = true;
@@ -202,7 +207,6 @@ public partial class MainForm : Form
         if (selectIndex >= 0 && selectIndex < lstEmployees.Items.Count)
             lstEmployees.SelectedIndex = selectIndex;
     }
-
 
     /// <summary>
     /// Вывод результата в текстовое поле.

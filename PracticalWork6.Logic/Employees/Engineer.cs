@@ -1,4 +1,4 @@
-using PracticalWork6.Logic.Employees;
+namespace PracticalWork6.Logic.Employees;
 
 /// <summary>
 /// Сотрудник-инженер.
@@ -18,6 +18,6 @@ public class Engineer : Employee
     /// <returns>Строка с названием должности</returns>
     public override string GetInfo()
     {
-        return "Engineer";
+        return "Инженер";
     }
 }
