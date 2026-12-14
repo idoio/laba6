@@ -32,6 +32,8 @@ public class IntermediateEnglishCertificate : EmployeeDecorator
     /// <summary>
     /// Пересобирает цепочку декораторов поверх нового базового сотрудника.
     /// </summary>
+    /// <param name="newBase">Новый базовый сотрудник (например, после смены должности)</param>
+    /// <returns>Новый экземпляр декоратора с обновлённой цепочкой</returns>
     public override Employee Rebase(Employee newBase)
         => new IntermediateEnglishCertificate(WrappedEmployee.Rebase(newBase), ExaminationTitle, YearOfCertificate);
 

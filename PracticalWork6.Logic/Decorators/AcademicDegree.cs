@@ -1,6 +1,6 @@
-using PracticalWork6.Logic.Decorators;
-
 using PracticalWork6.Logic.Employees;
+
+namespace PracticalWork6.Logic.Decorators;
 
 /// <summary>
 /// Конкретный декоратор: добавляет информацию об учёной степени.
@@ -38,6 +38,8 @@ public class AcademicDegree : EmployeeDecorator
     /// <summary>
     /// Пересобирает цепочку декораторов поверх нового базового сотрудника.
     /// </summary>
+    /// <param name="newBase">Новый базовый сотрудник (например, после смены должности)</param>
+    /// <returns>Новый экземпляр декоратора с обновлённой цепочкой</returns>
     public override Employee Rebase(Employee newBase)
         => new AcademicDegree(WrappedEmployee.Rebase(newBase), DissertationTitle, Year, ScienceArea);
 
