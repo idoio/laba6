@@ -50,6 +50,19 @@ public abstract class Employee
     public abstract string GetInfo();
 
     /// <summary>
+    /// Название должности без учёта декораторов.
+    /// </summary>
+    public abstract string PositionName { get; }
+
+    /// <summary>
+    /// Возвращает цепочку декораторов, наложенную на нового базового сотрудника.
+    /// Для обычного сотрудника возвращает newBase, декоратор пересобирает обёртки.
+    /// </summary>
+    /// <param name="newBase">Новый базовый сотрудник</param>
+    /// <returns>Сотрудник с той же цепочкой характеристик</returns>
+    public virtual Employee Rebase(Employee newBase) => newBase;
+
+    /// <summary>
     /// Расчёт зарплаты к выплате. Делегируем стратегии — сами комиссию не считаем.
     /// </summary>
     /// <returns>Сумма к выплате после вычета комиссии</returns>

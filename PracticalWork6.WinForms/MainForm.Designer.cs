@@ -1,4 +1,4 @@
-﻿namespace PracticalWork6.WinForms
+namespace PracticalWork6.WinForms
 {
     partial class MainForm
     {
@@ -55,18 +55,25 @@
             this.lblDefenseYear = new System.Windows.Forms.Label();
             this.txtDefenseYear = new System.Windows.Forms.TextBox();
             this.btnAddDegree = new System.Windows.Forms.Button();
-            this.grpResult = new System.Windows.Forms.GroupBox();
-            this.txtResult = new System.Windows.Forms.TextBox();
             this.grpEmployees = new System.Windows.Forms.GroupBox();
             this.lstEmployees = new System.Windows.Forms.ListBox();
+            this.grpEdit = new System.Windows.Forms.GroupBox();
+            this.lblEditPosition = new System.Windows.Forms.Label();
+            this.cmbEditPosition = new System.Windows.Forms.ComboBox();
+            this.lblEditSalary = new System.Windows.Forms.Label();
+            this.txtEditSalary = new System.Windows.Forms.TextBox();
+            this.btnApplyEdit = new System.Windows.Forms.Button();
+            this.grpResult = new System.Windows.Forms.GroupBox();
+            this.txtResult = new System.Windows.Forms.TextBox();
             this.grpCreate.SuspendLayout();
             this.grpBank.SuspendLayout();
             this.grpDecorators.SuspendLayout();
             this.grpEnglish.SuspendLayout();
             this.grpDegree.SuspendLayout();
+            this.grpEmployees.SuspendLayout();
+            this.grpEdit.SuspendLayout();
             this.grpResult.SuspendLayout();
             this.SuspendLayout();
-            this.grpEmployees.SuspendLayout();
             // 
             // grpCreate
             // 
@@ -79,7 +86,7 @@
             this.grpCreate.Controls.Add(this.lblName);
             this.grpCreate.Location = new System.Drawing.Point(12, 12);
             this.grpCreate.Name = "grpCreate";
-            this.grpCreate.Size = new System.Drawing.Size(430, 130);
+            this.grpCreate.Size = new System.Drawing.Size(430, 120);
             this.grpCreate.TabIndex = 0;
             this.grpCreate.TabStop = false;
             this.grpCreate.Text = "1. Создание сотрудника";
@@ -155,7 +162,7 @@
             this.grpBank.Controls.Add(this.rbSberbank);
             this.grpBank.Location = new System.Drawing.Point(455, 12);
             this.grpBank.Name = "grpBank";
-            this.grpBank.Size = new System.Drawing.Size(430, 130);
+            this.grpBank.Size = new System.Drawing.Size(430, 120);
             this.grpBank.TabIndex = 1;
             this.grpBank.TabStop = false;
             this.grpBank.Text = "2. Банковский сервис (паттерн Стратегия)";
@@ -169,7 +176,7 @@
             this.rbSberbank.Size = new System.Drawing.Size(177, 19);
             this.rbSberbank.TabIndex = 0;
             this.rbSberbank.TabStop = true;
-            this.rbSberbank.Text = "Сбербанк — комиссия 1%";
+            this.rbSberbank.Text = "Сбербанк - комиссия 1%";
             this.rbSberbank.UseVisualStyleBackColor = true;
             this.rbSberbank.CheckedChanged += new System.EventHandler(this.Bank_CheckedChanged);
             // 
@@ -180,7 +187,7 @@
             this.rbGazprom.Name = "rbGazprom";
             this.rbGazprom.Size = new System.Drawing.Size(206, 19);
             this.rbGazprom.TabIndex = 1;
-            this.rbGazprom.Text = "Газпромбанк — комиссия 1,5%";
+            this.rbGazprom.Text = "Газпромбанк - комиссия 1,5%";
             this.rbGazprom.UseVisualStyleBackColor = true;
             this.rbGazprom.CheckedChanged += new System.EventHandler(this.Bank_CheckedChanged);
             // 
@@ -192,18 +199,17 @@
             this.lblBankHint.Name = "lblBankHint";
             this.lblBankHint.Size = new System.Drawing.Size(285, 15);
             this.lblBankHint.TabIndex = 2;
-            this.lblBankHint.Text = "↺ Переключайте — стратегия меняется «на лету»";
             // 
             // grpDecorators
             // 
             this.grpDecorators.Controls.Add(this.grpDegree);
             this.grpDecorators.Controls.Add(this.grpEnglish);
-            this.grpDecorators.Location = new System.Drawing.Point(12, 152);
+            this.grpDecorators.Location = new System.Drawing.Point(12, 140);
             this.grpDecorators.Name = "grpDecorators";
-            this.grpDecorators.Size = new System.Drawing.Size(873, 210);
+            this.grpDecorators.Size = new System.Drawing.Size(873, 175);
             this.grpDecorators.TabIndex = 2;
             this.grpDecorators.TabStop = false;
-            this.grpDecorators.Text = "3. Характеристики (паттерн Декоратор)";
+            this.grpDecorators.Text = "3. Характеристики";
             // 
             // grpEnglish
             // 
@@ -212,9 +218,9 @@
             this.grpEnglish.Controls.Add(this.lblExamYear);
             this.grpEnglish.Controls.Add(this.txtExamTitle);
             this.grpEnglish.Controls.Add(this.lblExamTitle);
-            this.grpEnglish.Location = new System.Drawing.Point(15, 28);
+            this.grpEnglish.Location = new System.Drawing.Point(15, 26);
             this.grpEnglish.Name = "grpEnglish";
-            this.grpEnglish.Size = new System.Drawing.Size(410, 165);
+            this.grpEnglish.Size = new System.Drawing.Size(410, 142);
             this.grpEnglish.TabIndex = 0;
             this.grpEnglish.TabStop = false;
             this.grpEnglish.Text = "Сертификат английского (Intermediate)";
@@ -253,9 +259,9 @@
             // 
             // btnAddEnglish
             // 
-            this.btnAddEnglish.Location = new System.Drawing.Point(130, 100);
+            this.btnAddEnglish.Location = new System.Drawing.Point(130, 92);
             this.btnAddEnglish.Name = "btnAddEnglish";
-            this.btnAddEnglish.Size = new System.Drawing.Size(260, 35);
+            this.btnAddEnglish.Size = new System.Drawing.Size(260, 32);
             this.btnAddEnglish.TabIndex = 4;
             this.btnAddEnglish.Text = "Добавить английский";
             this.btnAddEnglish.UseVisualStyleBackColor = true;
@@ -270,9 +276,9 @@
             this.grpDegree.Controls.Add(this.lblScienceArea);
             this.grpDegree.Controls.Add(this.txtDissertation);
             this.grpDegree.Controls.Add(this.lblDissertation);
-            this.grpDegree.Location = new System.Drawing.Point(445, 28);
+            this.grpDegree.Location = new System.Drawing.Point(445, 26);
             this.grpDegree.Name = "grpDegree";
-            this.grpDegree.Size = new System.Drawing.Size(410, 165);
+            this.grpDegree.Size = new System.Drawing.Size(410, 142);
             this.grpDegree.TabIndex = 1;
             this.grpDegree.TabStop = false;
             this.grpDegree.Text = "Учёная степень";
@@ -312,7 +318,7 @@
             // lblDefenseYear
             // 
             this.lblDefenseYear.AutoSize = true;
-            this.lblDefenseYear.Location = new System.Drawing.Point(12, 94);
+            this.lblDefenseYear.Location = new System.Drawing.Point(12, 83);
             this.lblDefenseYear.Name = "lblDefenseYear";
             this.lblDefenseYear.Size = new System.Drawing.Size(75, 15);
             this.lblDefenseYear.TabIndex = 4;
@@ -320,33 +326,30 @@
             // 
             // txtDefenseYear
             // 
-            this.txtDefenseYear.Location = new System.Drawing.Point(140, 91);
+            this.txtDefenseYear.Location = new System.Drawing.Point(140, 80);
             this.txtDefenseYear.Name = "txtDefenseYear";
             this.txtDefenseYear.Size = new System.Drawing.Size(100, 23);
             this.txtDefenseYear.TabIndex = 5;
             // 
             // btnAddDegree
             // 
-            this.btnAddDegree.Location = new System.Drawing.Point(140, 125);
+            this.btnAddDegree.Location = new System.Drawing.Point(140, 108);
             this.btnAddDegree.Name = "btnAddDegree";
-            this.btnAddDegree.Size = new System.Drawing.Size(250, 30);
+            this.btnAddDegree.Size = new System.Drawing.Size(250, 28);
             this.btnAddDegree.TabIndex = 6;
             this.btnAddDegree.Text = "Добавить степень";
             this.btnAddDegree.UseVisualStyleBackColor = true;
             this.btnAddDegree.Click += new System.EventHandler(this.BtnAddDegree_Click);
-
             // 
             // grpEmployees
             // 
             this.grpEmployees.Controls.Add(this.lstEmployees);
-            this.grpEmployees.Location = new System.Drawing.Point(12, 492);
+            this.grpEmployees.Location = new System.Drawing.Point(12, 323);
             this.grpEmployees.Name = "grpEmployees";
-            this.grpEmployees.Size = new System.Drawing.Size(900, 760);
+            this.grpEmployees.Size = new System.Drawing.Size(530, 140);
             this.grpEmployees.TabIndex = 3;
             this.grpEmployees.TabStop = false;
-            this.grpEmployees.Text = "4. Созданные сотрудники (выберите для работы)";
-            this.Controls.Add(this.grpEmployees);
-            this.grpEmployees.ResumeLayout(false);
+            this.grpEmployees.Text = "4. Сотрудники";
             // 
             // lstEmployees
             // 
@@ -354,20 +357,82 @@
             this.lstEmployees.ItemHeight = 15;
             this.lstEmployees.Location = new System.Drawing.Point(15, 25);
             this.lstEmployees.Name = "lstEmployees";
-            this.lstEmployees.Size = new System.Drawing.Size(840, 79);
+            this.lstEmployees.Size = new System.Drawing.Size(500, 103);
             this.lstEmployees.TabIndex = 0;
             this.lstEmployees.SelectedIndexChanged += new System.EventHandler(this.LstEmployees_SelectedIndexChanged);
-
+            // 
+            // grpEdit
+            // 
+            this.grpEdit.Controls.Add(this.btnApplyEdit);
+            this.grpEdit.Controls.Add(this.txtEditSalary);
+            this.grpEdit.Controls.Add(this.lblEditSalary);
+            this.grpEdit.Controls.Add(this.cmbEditPosition);
+            this.grpEdit.Controls.Add(this.lblEditPosition);
+            this.grpEdit.Location = new System.Drawing.Point(555, 323);
+            this.grpEdit.Name = "grpEdit";
+            this.grpEdit.Size = new System.Drawing.Size(330, 140);
+            this.grpEdit.TabIndex = 4;
+            this.grpEdit.TabStop = false;
+            this.grpEdit.Text = "5. Редактирование выбранного";
+            // 
+            // lblEditPosition
+            // 
+            this.lblEditPosition.AutoSize = true;
+            this.lblEditPosition.Location = new System.Drawing.Point(15, 30);
+            this.lblEditPosition.Name = "lblEditPosition";
+            this.lblEditPosition.Size = new System.Drawing.Size(74, 15);
+            this.lblEditPosition.TabIndex = 0;
+            this.lblEditPosition.Text = "Должность:";
+            // 
+            // cmbEditPosition
+            // 
+            this.cmbEditPosition.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbEditPosition.FormattingEnabled = true;
+            this.cmbEditPosition.Items.AddRange(new object[] {
+            "Инженер",
+            "Менеджер",
+            "Учёный"});
+            this.cmbEditPosition.Location = new System.Drawing.Point(140, 27);
+            this.cmbEditPosition.Name = "cmbEditPosition";
+            this.cmbEditPosition.Size = new System.Drawing.Size(170, 23);
+            this.cmbEditPosition.TabIndex = 1;
+            // 
+            // lblEditSalary
+            // 
+            this.lblEditSalary.AutoSize = true;
+            this.lblEditSalary.Location = new System.Drawing.Point(15, 62);
+            this.lblEditSalary.Name = "lblEditSalary";
+            this.lblEditSalary.Size = new System.Drawing.Size(60, 15);
+            this.lblEditSalary.TabIndex = 2;
+            this.lblEditSalary.Text = "Зарплата:";
+            // 
+            // txtEditSalary
+            // 
+            this.txtEditSalary.Location = new System.Drawing.Point(140, 59);
+            this.txtEditSalary.Name = "txtEditSalary";
+            this.txtEditSalary.Size = new System.Drawing.Size(170, 23);
+            this.txtEditSalary.TabIndex = 3;
+            // 
+            // btnApplyEdit
+            // 
+            this.btnApplyEdit.Enabled = false;
+            this.btnApplyEdit.Location = new System.Drawing.Point(140, 92);
+            this.btnApplyEdit.Name = "btnApplyEdit";
+            this.btnApplyEdit.Size = new System.Drawing.Size(170, 35);
+            this.btnApplyEdit.TabIndex = 4;
+            this.btnApplyEdit.Text = "Сохранить изменения";
+            this.btnApplyEdit.UseVisualStyleBackColor = true;
+            this.btnApplyEdit.Click += new System.EventHandler(this.BtnApplyEdit_Click);
             // 
             // grpResult
             // 
             this.grpResult.Controls.Add(this.txtResult);
-            this.grpResult.Location = new System.Drawing.Point(12, 372);
+            this.grpResult.Location = new System.Drawing.Point(12, 471);
             this.grpResult.Name = "grpResult";
-            this.grpResult.Size = new System.Drawing.Size(873, 250);
-            this.grpResult.TabIndex = 3;
+            this.grpResult.Size = new System.Drawing.Size(873, 157);
+            this.grpResult.TabIndex = 5;
             this.grpResult.TabStop = false;
-            this.grpResult.Text = "4. Результат — GetInfo() и расчёт зарплаты";
+            this.grpResult.Text = "6. Результат — GetInfo() и расчёт зарплаты";
             // 
             // txtResult
             // 
@@ -377,15 +442,17 @@
             this.txtResult.Name = "txtResult";
             this.txtResult.ReadOnly = true;
             this.txtResult.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
-            this.txtResult.Size = new System.Drawing.Size(840, 205);
+            this.txtResult.Size = new System.Drawing.Size(840, 117);
             this.txtResult.TabIndex = 0;
             // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(900, 640);
+            this.ClientSize = new System.Drawing.Size(897, 640);
             this.Controls.Add(this.grpResult);
+            this.Controls.Add(this.grpEdit);
+            this.Controls.Add(this.grpEmployees);
             this.Controls.Add(this.grpDecorators);
             this.Controls.Add(this.grpBank);
             this.Controls.Add(this.grpCreate);
@@ -393,7 +460,7 @@
             this.MaximizeBox = false;
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
-            this.Text = "Практическая работа №6 — Декоратор и Стратегия";
+            this.Text = "Практическая работа №6";
             this.grpCreate.ResumeLayout(false);
             this.grpCreate.PerformLayout();
             this.grpBank.ResumeLayout(false);
@@ -403,6 +470,9 @@
             this.grpEnglish.PerformLayout();
             this.grpDegree.ResumeLayout(false);
             this.grpDegree.PerformLayout();
+            this.grpEmployees.ResumeLayout(false);
+            this.grpEdit.ResumeLayout(false);
+            this.grpEdit.PerformLayout();
             this.grpResult.ResumeLayout(false);
             this.grpResult.PerformLayout();
             this.ResumeLayout(false);
@@ -438,9 +508,15 @@
         private System.Windows.Forms.Label lblDefenseYear;
         private System.Windows.Forms.TextBox txtDefenseYear;
         private System.Windows.Forms.Button btnAddDegree;
-        private System.Windows.Forms.GroupBox grpResult;
-        private System.Windows.Forms.TextBox txtResult;
         private System.Windows.Forms.GroupBox grpEmployees;
         private System.Windows.Forms.ListBox lstEmployees;
+        private System.Windows.Forms.GroupBox grpEdit;
+        private System.Windows.Forms.Label lblEditPosition;
+        private System.Windows.Forms.ComboBox cmbEditPosition;
+        private System.Windows.Forms.Label lblEditSalary;
+        private System.Windows.Forms.TextBox txtEditSalary;
+        private System.Windows.Forms.Button btnApplyEdit;
+        private System.Windows.Forms.GroupBox grpResult;
+        private System.Windows.Forms.TextBox txtResult;
     }
 }

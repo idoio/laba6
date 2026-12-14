@@ -36,6 +36,12 @@ public class AcademicDegree : EmployeeDecorator
     }
 
     /// <summary>
+    /// Пересобирает цепочку декораторов поверх нового базового сотрудника.
+    /// </summary>
+    public override Employee Rebase(Employee newBase)
+        => new AcademicDegree(WrappedEmployee.Rebase(newBase), DissertationTitle, Year, ScienceArea);
+
+    /// <summary>
     /// Возвращает информацию о сотруднике с добавлением данных об учёной степени
     /// </summary>
     /// <returns>Строка с информацией</returns>

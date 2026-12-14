@@ -32,7 +32,39 @@ public partial class MainForm : Form
     {
         InitializeComponent();
         cmbPosition.SelectedIndex = 0;
+        cmbEditPosition.SelectedIndex = 0;
+
+        SeedDemoData();
+
         UpdateResult();
+    }
+
+    /// <summary>
+    /// Создаёт сотрудника нужной должности.
+    /// </summary>
+    /// <param name="position">Название должности из выпадающего списка</param>
+    /// <param name="name">Имя сотрудника</param>
+    /// <param name="salary">Базовая зарплата</param>
+    /// <returns>Сотрудник или null, если должность не распознана</returns>
+    private static Employee? CreateEmployee(string? position, string name, double salary)
+        => position switch
+        {
+            "Инженер" => new Engineer(name, salary),
+            "Менеджер" => new Manager(name, salary),
+            "Учёный" => new Scientist(name, salary),
+            _ => null
+        };
+
+    /// <summary>
+    /// Три сотрудника, которые уже есть в списке при запуске приложения.
+    /// </summary>
+    private void SeedDemoData()
+    {
+        _employees.Add(new Engineer("Иванов Иван", 80_000) { BankService = new Sberbank() });
+        _employees.Add(new Manager("Петрова Мария", 120_000) { BankService = new Gazprombank() });
+        _employees.Add(new Scientist("Сидоров Пётр", 95_000) { BankService = new Sberbank() });
+
+        RefreshList(0);
     }
 
     /// <summary>
@@ -57,13 +89,7 @@ public partial class MainForm : Form
             return;
         }
 
-        Employee? created = cmbPosition.SelectedItem?.ToString() switch
-        {
-            "Инженер" => new Engineer(name, salary),
-            "Менеджер" => new Manager(name, salary),
-            "Учёный" => new Scientist(name, salary),
-            _ => null
-        };
+        Employee? created = CreateEmployee(cmbPosition.SelectedItem?.ToString(), name, salary);
 
         if (created is null)
         {
@@ -160,6 +186,51 @@ public partial class MainForm : Form
     }
 
     /// <summary>
+    /// Сохраняет новую должность и зарплату выбранного сотрудника.
+    /// Цепочка декораторов (английский, учёная степень) при этом сохраняется.
+    /// </summary>
+    /// <param name="sender">Источник события (кнопка)</param>
+    /// <param name="e">Аргументы события</param>
+    private void BtnApplyEdit_Click(object? sender, EventArgs e)
+    {
+        int idx = lstEmployees.SelectedIndex;
+        if (idx < 0 || idx >= _employees.Count)
+        {
+            MessageBox.Show("Сначала выберите сотрудника в списке.", "Ошибка",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        if (!double.TryParse(txtEditSalary.Text, out double salary) || salary <= 0)
+        {
+            MessageBox.Show("Зарплата должна быть положительным числом.", "Ошибка",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        var position = cmbEditPosition.SelectedItem?.ToString();
+        if (string.IsNullOrEmpty(position))
+        {
+            MessageBox.Show("Выберите должность.", "Ошибка",
+                MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return;
+        }
+
+        var current = _employees[idx];
+        var newBase = CreateEmployee(position, current.Name, salary);
+        if (newBase is null) return;
+
+        // Новый базовый сотрудник получает тот же банк, что и старый.
+        newBase.BankService = current.BankService;
+
+        // Rebase пересобирает всю цепочку декораторов поверх нового базового
+        // сотрудника, поэтому характеристики не теряются.
+        _employees[idx] = current.Rebase(newBase);
+
+        RefreshList(idx);
+    }
+
+    /// <summary>
     /// Выбор сотрудника из списка: делаем его текущим.
     /// </summary>
     /// <param name="sender">Источник события (список)</param>
@@ -172,7 +243,28 @@ public partial class MainForm : Form
         _currentEmployee = idx >= 0 && idx < _employees.Count ? _employees[idx] : null;
 
         SyncBankRadios();
+        SyncEditFields();
         UpdateResult();
+    }
+
+    /// <summary>
+    /// Показываем в полях редактирования должность и зарплату выбранного сотрудника.
+    /// </summary>
+    private void SyncEditFields()
+    {
+        if (_currentEmployee is null)
+        {
+            cmbEditPosition.SelectedIndex = -1;
+            txtEditSalary.Clear();
+            btnApplyEdit.Enabled = false;
+            return;
+        }
+
+        btnApplyEdit.Enabled = true;
+
+        int positionIndex = cmbEditPosition.Items.IndexOf(_currentEmployee.PositionName);
+        cmbEditPosition.SelectedIndex = positionIndex;
+        txtEditSalary.Text = _currentEmployee.BaseSalary.ToString("0.##");
     }
 
     /// <summary>
@@ -222,9 +314,10 @@ public partial class MainForm : Form
         }
 
         var sb = new StringBuilder();
-        sb.AppendLine($"GetInfo() → {_currentEmployee.GetInfo()}");
+        sb.AppendLine($"GetInfo(): {_currentEmployee.GetInfo()}");
         sb.AppendLine();
         sb.AppendLine($"Имя:                    {_currentEmployee.Name}");
+        sb.AppendLine($"Должность:              {_currentEmployee.PositionName}");
         sb.AppendLine($"Базовая зарплата:       {_currentEmployee.BaseSalary:N2} руб.");
         sb.AppendLine($"Банковский сервис:      {_currentEmployee.BankService}");
 

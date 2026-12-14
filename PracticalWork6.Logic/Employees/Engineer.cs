@@ -13,11 +13,13 @@ public class Engineer : Employee
     public Engineer(string name, double baseSalary) : base(name, baseSalary) { }
 
     /// <summary>
+    /// Название должности без учёта декораторов
+    /// </summary>
+    public override string PositionName => "Инженер";
+
+    /// <summary>
     /// Возвращает название должности
     /// </summary>
     /// <returns>Строка с названием должности</returns>
-    public override string GetInfo()
-    {
-        return "Инженер";
-    }
+    public override string GetInfo() => PositionName;
 }

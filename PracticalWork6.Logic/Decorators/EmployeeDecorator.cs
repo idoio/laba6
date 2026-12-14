@@ -25,6 +25,11 @@ public abstract class EmployeeDecorator : Employee
     }
 
     /// <summary>
+    /// Должность берём у самого внутреннего сотрудника.
+    /// </summary>
+    public override string PositionName => WrappedEmployee.PositionName;
+
+    /// <summary>
     /// По умолчанию просто делегируем вызов внутрь.
     /// Конкретные декораторы переопределят и дополнят.
     /// </summary>
