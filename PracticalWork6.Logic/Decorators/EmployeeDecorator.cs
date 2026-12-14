@@ -14,6 +14,12 @@ public abstract class EmployeeDecorator : Employee
     protected Employee WrappedEmployee { get; }
 
     /// <summary>
+    /// Доступ к оборачиваемому сотруднику для обхода цепочки декораторов
+    /// (например, при сохранении в БД).
+    /// </summary>
+    public Employee Inner => WrappedEmployee;
+
+    /// <summary>
     /// Конструктор базового декоратора.
     /// </summary>
     /// <param name="employee">Сотрудник, которого нужно обернуть</param>
@@ -22,6 +28,7 @@ public abstract class EmployeeDecorator : Employee
     {
         WrappedEmployee = employee;
         BankService = employee.BankService;
+        Id = employee.Id;
     }
 
     /// <summary>

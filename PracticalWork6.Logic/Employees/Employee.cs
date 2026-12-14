@@ -9,6 +9,11 @@ namespace PracticalWork6.Logic.Employees;
 public abstract class Employee
 {
     /// <summary>
+    /// Идентификатор сотрудника в БД (0 — запись ещё не сохранена).
+    /// </summary>
+    public int Id { get; set; }
+
+    /// <summary>
     /// Имя сотрудника.
     /// </summary>
     public string Name { get; set; }

@@ -2,6 +2,7 @@ using System.Text;
 using PracticalWork6.Logic.BankServices;
 using PracticalWork6.Logic.Decorators;
 using PracticalWork6.Logic.Employees;
+using PracticalWork6.Logic.Persistence;
 
 namespace PracticalWork6.WinForms;
 
@@ -26,6 +27,11 @@ public partial class MainForm : Form
     private bool _suppressSelection;
 
     /// <summary>
+    /// Репозиторий сотрудников (SQLite, нормализованная схема 3НФ).
+    /// </summary>
+    private readonly EmployeeRepository _repository = new();
+
+    /// <summary>
     /// Конструктор главной формы.
     /// </summary>
     public MainForm()
@@ -34,7 +40,7 @@ public partial class MainForm : Form
         cmbPosition.SelectedIndex = 0;
         cmbEditPosition.SelectedIndex = 0;
 
-        SeedDemoData();
+        LoadFromDb();
 
         UpdateResult();
     }
@@ -65,6 +71,45 @@ public partial class MainForm : Form
         _employees.Add(new Scientist("Сидоров Пётр", 95_000) { BankService = new Sberbank() });
 
         RefreshList(0);
+    }
+
+    /// <summary>
+    /// Загружает сотрудников из БД. Если база пустая — наполняет её демо-данными
+    /// и сразу сохраняет их.
+    /// </summary>
+    private void LoadFromDb()
+    {
+        var records = _repository.GetAll();
+        if (records.Count == 0)
+        {
+            SeedDemoData();
+            SaveAll();
+            return;
+        }
+
+        _employees.Clear();
+        foreach (var record in records)
+            _employees.Add(EmployeeMapper.ToEmployee(record));
+
+        RefreshList(0);
+    }
+
+    /// <summary>
+    /// Сохраняет всех сотрудников списка в БД.
+    /// </summary>
+    private void SaveAll()
+    {
+        foreach (var employee in _employees)
+            Persist(employee);
+    }
+
+    /// <summary>
+    /// Сохраняет одного сотрудника и запоминает присвоенный идентификатор.
+    /// </summary>
+    /// <param name="employee">Сотрудник для сохранения</param>
+    private void Persist(Employee employee)
+    {
+        employee.Id = _repository.Save(EmployeeMapper.ToRecord(employee));
     }
 
     /// <summary>
@@ -100,6 +145,7 @@ public partial class MainForm : Form
 
         created.BankService = new Sberbank();
         _employees.Add(created);
+        Persist(created);
         RefreshList(_employees.Count - 1);
         UpdateResult();
     }
@@ -117,6 +163,7 @@ public partial class MainForm : Form
             ? new Sberbank()
             : new Gazprombank();
 
+        Persist(_currentEmployee);
         UpdateResult();
     }
 
@@ -148,6 +195,7 @@ public partial class MainForm : Form
 
         _employees[idx] = new IntermediateEnglishCertificate(_employees[idx], title, year);
         RefreshList(idx);
+        Persist(_employees[idx]);
     }
 
     /// <summary>
@@ -183,6 +231,7 @@ public partial class MainForm : Form
 
         _employees[idx] = new AcademicDegree(_employees[idx], dissertation, year, scienceArea);
         RefreshList(idx);
+        Persist(_employees[idx]);
     }
 
     /// <summary>
@@ -225,7 +274,10 @@ public partial class MainForm : Form
 
         // Rebase пересобирает всю цепочку декораторов поверх нового базового
         // сотрудника, поэтому характеристики не теряются.
-        _employees[idx] = current.Rebase(newBase);
+        var rebased = current.Rebase(newBase);
+        rebased.Id = current.Id;
+        _employees[idx] = rebased;
+        Persist(rebased);
 
         RefreshList(idx);
     }
@@ -331,5 +383,10 @@ public partial class MainForm : Form
         }
 
         txtResult.Text = sb.ToString();
+    }
+
+    private void MainForm_Load(object sender, EventArgs e)
+    {
+
     }
 }
