@@ -26,23 +26,33 @@ public static class EmployeeMapper
             Bank = employee.BankService is Gazprombank ? "Gazprombank" : "Sberbank"
         };
 
+        int sortOrder = 0;
         Employee current = employee;
         while (current is EmployeeDecorator decorator)
         {
             switch (decorator)
             {
                 case AcademicDegree degree:
-                    record.DissertationTitle = degree.DissertationTitle;
-                    record.ScienceArea = degree.ScienceArea;
-                    record.DefenseYear = degree.Year;
+                    record.AcademicDegrees.Add(new AcademicDegreeRecord
+                    {
+                        DissertationTitle = degree.DissertationTitle,
+                        ScienceArea = degree.ScienceArea,
+                        Year = degree.Year,
+                        SortOrder = sortOrder
+                    });
                     break;
 
                 case IntermediateEnglishCertificate english:
-                    record.ExamTitle = english.ExaminationTitle;
-                    record.ExamYear = english.YearOfCertificate;
+                    record.EnglishCertificates.Add(new EnglishCertificateRecord
+                    {
+                        ExaminationTitle = english.ExaminationTitle,
+                        YearOfCertificate = english.YearOfCertificate,
+                        SortOrder = sortOrder
+                    });
                     break;
             }
 
+            sortOrder++;
             current = decorator.Inner;
         }
 
@@ -50,7 +60,7 @@ public static class EmployeeMapper
     }
 
     /// <summary>
-    /// Восстанавливает сотрудника с цепочкой декораторов из плоской записи.
+    /// Восстанавливает сотрудника со всей цепочкой декораторов из плоской записи.
     /// </summary>
     /// <param name="record">Запись, прочитанная из БД</param>
     /// <returns>Сотрудник с восстановленными характеристиками</returns>
@@ -70,13 +80,22 @@ public static class EmployeeMapper
             ? new Gazprombank()
             : new Sberbank();
 
-        if (record.ExamTitle is not null && record.ExamYear is int examYear)
-            employee = new IntermediateEnglishCertificate(employee, record.ExamTitle, examYear);
+        // Собираем все характеристики в один список с их позициями в цепочке
+        // и оборачиваем сотрудника от самой внутренней обёртки к самой внешней.
+        var chain = record.EnglishCertificates
+            .Select(c => (
+                c.SortOrder,
+                Wrap: (Func<Employee, Employee>)(e =>
+                    new IntermediateEnglishCertificate(e, c.ExaminationTitle, c.YearOfCertificate))))
+            .Concat(record.AcademicDegrees
+                .Select(d => (
+                    d.SortOrder,
+                    Wrap: (Func<Employee, Employee>)(e =>
+                        new AcademicDegree(e, d.DissertationTitle, d.Year, d.ScienceArea)))))
+            .OrderByDescending(item => item.SortOrder);
 
-        if (record.DissertationTitle is not null
-            && record.ScienceArea is not null
-            && record.DefenseYear is int defenseYear)
-            employee = new AcademicDegree(employee, record.DissertationTitle, defenseYear, record.ScienceArea);
+        foreach (var item in chain)
+            employee = item.Wrap(employee);
 
         return employee;
     }

@@ -21,18 +21,15 @@ public class EmployeeRecord
     /// <summary>Название банка из справочника Banks ("Sberbank" или "Gazprombank").</summary>
     public string Bank { get; set; } = "";
 
-    /// <summary>Наименование сертификата по английскому (null — сертификата нет).</summary>
-    public string? ExamTitle { get; set; }
+    /// <summary>
+    /// Все сертификаты по английскому в порядке цепочки декораторов
+    /// (0 — самая внешняя обёртка).
+    /// </summary>
+    public List<EnglishCertificateRecord> EnglishCertificates { get; } = new();
 
-    /// <summary>Год получения сертификата по английскому (null — сертификата нет).</summary>
-    public int? ExamYear { get; set; }
-
-    /// <summary>Тема диссертации (null — учёной степени нет).</summary>
-    public string? DissertationTitle { get; set; }
-
-    /// <summary>Область наук (null — учёной степени нет).</summary>
-    public string? ScienceArea { get; set; }
-
-    /// <summary>Год защиты диссертации (null — учёной степени нет).</summary>
-    public int? DefenseYear { get; set; }
+    /// <summary>
+    /// Все учёные степени в порядке цепочки декораторов
+    /// (0 — самая внешняя обёртка).
+    /// </summary>
+    public List<AcademicDegreeRecord> AcademicDegrees { get; } = new();
 }
