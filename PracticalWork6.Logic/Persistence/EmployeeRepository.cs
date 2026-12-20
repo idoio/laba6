@@ -18,27 +18,27 @@ public class EmployeeRepository
     {
         using var db = Open();
         db.Execute(@"
-CREATE TABLE IF NOT EXISTS Positions(Id INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL UNIQUE);
-CREATE TABLE IF NOT EXISTS Banks(Id INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL UNIQUE, CommissionRate REAL NOT NULL);
-CREATE TABLE IF NOT EXISTS Employees(Id INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL,
-    PositionId INTEGER NOT NULL REFERENCES Positions(Id), BaseSalary REAL NOT NULL,
-    BankId INTEGER NOT NULL REFERENCES Banks(Id));
-CREATE TABLE IF NOT EXISTS EnglishCertificates(Id INTEGER PRIMARY KEY AUTOINCREMENT,
-    EmployeeId INTEGER NOT NULL REFERENCES Employees(Id) ON DELETE CASCADE,
-    ExaminationTitle TEXT NOT NULL, YearOfCertificate INTEGER NOT NULL,
-    SortOrder INTEGER NOT NULL DEFAULT 0);
-CREATE TABLE IF NOT EXISTS AcademicDegrees(Id INTEGER PRIMARY KEY AUTOINCREMENT,
-    EmployeeId INTEGER NOT NULL REFERENCES Employees(Id) ON DELETE CASCADE,
-    DissertationTitle TEXT NOT NULL, ScienceArea TEXT NOT NULL, Year INTEGER NOT NULL,
-    SortOrder INTEGER NOT NULL DEFAULT 0);");
+            CREATE TABLE IF NOT EXISTS Positions(Id INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL UNIQUE);
+            CREATE TABLE IF NOT EXISTS Banks(Id INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL UNIQUE, CommissionRate REAL NOT NULL);
+            CREATE TABLE IF NOT EXISTS Employees(Id INTEGER PRIMARY KEY AUTOINCREMENT, Name TEXT NOT NULL,
+                PositionId INTEGER NOT NULL REFERENCES Positions(Id), BaseSalary REAL NOT NULL,
+                BankId INTEGER NOT NULL REFERENCES Banks(Id));
+            CREATE TABLE IF NOT EXISTS EnglishCertificates(Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                EmployeeId INTEGER NOT NULL REFERENCES Employees(Id) ON DELETE CASCADE,
+                ExaminationTitle TEXT NOT NULL, YearOfCertificate INTEGER NOT NULL,
+                SortOrder INTEGER NOT NULL DEFAULT 0);
+            CREATE TABLE IF NOT EXISTS AcademicDegrees(Id INTEGER PRIMARY KEY AUTOINCREMENT,
+                EmployeeId INTEGER NOT NULL REFERENCES Employees(Id) ON DELETE CASCADE,
+                DissertationTitle TEXT NOT NULL, ScienceArea TEXT NOT NULL, Year INTEGER NOT NULL,
+                SortOrder INTEGER NOT NULL DEFAULT 0);");
         db.Execute("INSERT OR IGNORE INTO Positions(Name) VALUES ('Инженер'),('Менеджер'),('Учёный');");
         db.Execute("INSERT OR IGNORE INTO Banks(Name,CommissionRate) VALUES ('Sberbank',0.01),('Gazprombank',0.015);");
 
         MigrateSingleCharacteristicSchema(db);
 
         db.Execute(@"
-CREATE INDEX IF NOT EXISTS IX_EnglishCertificates_EmployeeId ON EnglishCertificates(EmployeeId);
-CREATE INDEX IF NOT EXISTS IX_AcademicDegrees_EmployeeId ON AcademicDegrees(EmployeeId);");
+            CREATE INDEX IF NOT EXISTS IX_EnglishCertificates_EmployeeId ON EnglishCertificates(EmployeeId);
+            CREATE INDEX IF NOT EXISTS IX_AcademicDegrees_EmployeeId ON AcademicDegrees(EmployeeId);");
     }
 
     /// <summary>
